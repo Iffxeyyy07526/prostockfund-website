@@ -65,7 +65,7 @@ export default function MarketIntelligence() {
   }, []);
 
   const loadCalendar = useCallback(async () => {
-    const response = await fetch(`${API}/calendar/upcoming`, { cache: "no-store" });
+    const response = await fetch(`${API}/calendar/upcoming?limit=40&importance=medium`, { cache: "no-store" });
     if (!response.ok) throw new Error("Economic calendar is temporarily unavailable.");
     setEvents(itemsOf(await response.json()));
   }, []);
@@ -90,7 +90,7 @@ export default function MarketIntelligence() {
   useEffect(() => { void refresh(); }, [refresh]);
 
   const chart = useMemo(() => {
-    const closed = bars.filter((b) => Number.isFinite(Number(b.open)) && Number.isFinite(Number(b.high)) && Number.isFinite(Number(b.low)) && Number.isFinite(Number(b.close)));
+    const closed = bars.filter((b) => Number.isFinite(Number(b.open)) && Number.isFinite(Number(b.high)) && Number.isFinite(Number(b.low)) && Number.isFinite(Number(b.close))).sort((a, b) => new Date(a.openTime).getTime() - new Date(b.openTime).getTime());
     if (!closed.length) return null;
     const min = Math.min(...closed.map((b) => Number(b.low)));
     const max = Math.max(...closed.map((b) => Number(b.high)));
@@ -120,7 +120,7 @@ export default function MarketIntelligence() {
         <p className="mt-3 text-[9px] leading-5 text-slate-400">Most-active ranking is based on relative intraday price range, not traded volume. CFD/FX feeds may report no exchange volume.</p>
       </div>}
 
-      {tab === "news" && <div className="divide-y divide-slate-100">{news.map((item,i) => <article key={item.url ?? item.link ?? i} className="p-4 sm:px-5"><div className="flex flex-wrap items-center gap-2 text-[9px] font-bold uppercase tracking-wider text-slate-400"><span>{item.publisher ?? item.source ?? "Market news"}</span>{item.publishedAt ?? item.published_at ?? item.date ? <><span>·</span><span>{dateLabel(item.publishedAt ?? item.published_at ?? item.date)}</span></> : null}</div><a href={item.url ?? item.link ?? "#"} target="_blank" rel="noreferrer" className="mt-1 block text-[13px] font-bold leading-6 text-[#17243a] hover:text-blue-600">{item.title ?? item.headline ?? "Untitled market update"} ↗</a>{item.description ?? item.summary ? <p className="mt-1 line-clamp-2 text-[11px] leading-5 text-slate-500">{item.description ?? item.summary}</p> : null}</article>)}{!news.length && <p className="p-6 text-xs text-slate-400">No news articles returned.</p>}</div>}
+      {tab === "news" && <div className="divide-y divide-slate-100">{news.map((item,i) => <article key={item.url ?? item.link ?? i} className="p-4 sm:px-5"><div className="flex flex-wrap items-center gap-2 text-[9px] font-bold uppercase tracking-wider text-slate-400"><span>{item.publisher ?? item.source ?? "Market news"}</span>{item.publishedDate ?? item.publishedAt ?? item.published_at ?? item.date ? <><span>·</span><span>{dateLabel(item.publishedDate ?? item.publishedAt ?? item.published_at ?? item.date)}</span></> : null}</div><a href={item.url ?? item.link ?? "#"} target="_blank" rel="noreferrer" className="mt-1 block text-[13px] font-bold leading-6 text-[#17243a] hover:text-blue-600">{item.title ?? item.headline ?? "Untitled market update"} ↗</a>{item.description ?? item.summary ? <p className="mt-1 line-clamp-2 text-[11px] leading-5 text-slate-500">{item.description ?? item.summary}</p> : null}</article>)}{!news.length && <p className="p-6 text-xs text-slate-400">No news articles returned.</p>}</div>}
 
       {tab === "calendar" && <div className="divide-y divide-slate-100">{events.map((event,i) => <article key={event.eventId ?? event.id ?? i} className="grid gap-2 p-4 sm:grid-cols-[150px_1fr_auto] sm:items-center sm:px-5"><div className="text-[10px] font-semibold text-slate-500">{dateLabel(event.time ?? event.date ?? event.timestamp)}</div><div><div className="text-[12px] font-bold text-[#17243a]">{event.name ?? event.title ?? "Economic release"}</div><div className="mt-1 text-[10px] text-slate-400">{[event.countryCode ?? event.country, event.currency, event.type].filter(Boolean).join(" · ")}</div></div><div className="flex flex-wrap gap-2 text-[9px]"><span className={`rounded-md px-2 py-1 font-bold uppercase ${String(event.importance).toLowerCase() === "high" ? "bg-rose-50 text-rose-700" : String(event.importance).toLowerCase() === "medium" ? "bg-amber-50 text-amber-700" : "bg-slate-100 text-slate-500"}`}>{event.importance ?? "Scheduled"}</span>{event.actual !== undefined && event.actual !== null ? <span className="rounded-md bg-slate-50 px-2 py-1 text-slate-600">Actual: {event.actual}</span> : null}{event.forecast !== undefined && event.forecast !== null ? <span className="rounded-md bg-slate-50 px-2 py-1 text-slate-600">Forecast: {event.forecast}</span> : null}</div></article>)}{!events.length && <p className="p-6 text-xs text-slate-400">No upcoming events returned.</p>}</div>}
 
