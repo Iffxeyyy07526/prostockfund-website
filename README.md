@@ -33,7 +33,7 @@ The homepage discovers instruments dynamically from BiQuote's catalogue (using t
 
 ## Data integrity and launch requirements
 
-- Market prices and chart graphics shown in the initial UI are illustrative placeholders, not live quotes.
+- The market board and intelligence panels are wired to BiQuote endpoints, but production build, browser connection, API response shape, and live coverage still require deployed verification.
 - BiQuote market data is integrated in the homepage, but the production build, browser connection, complete instrument catalogue response and live quote coverage have not yet been verified in a deployed environment. Do not publish uptime, execution-speed or guaranteed-price claims.
 - Partner applications are enquiries only. They do not confer regulatory status, brokerage authority, guaranteed commissions or an approved relationship.
 - Configure the production domain and environment variables in Vercel before launch.
