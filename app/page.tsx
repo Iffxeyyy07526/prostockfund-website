@@ -1,120 +1,30 @@
 import Link from "next/link";
-import {
-  ArrowDownRight, ArrowUpRight, BarChart3, Bell, Calculator, CalendarDays,
-  ChartNoAxesCombined, ChevronRight, Clock3, Globe2, LineChart, ShieldCheck,
-  Smartphone, Users, Wallet
-} from "lucide-react";
-import LeadForm from "@/components/lead-form";
-import LiveMarketBoard from "@/components/live-market-board";
-import MarketIntelligence from "@/components/market-intelligence";
+import { ArrowRight, Activity, BarChart3, CandlestickChart, ShieldCheck, Zap } from "lucide-react";
 
-const tools = [
-  { icon: CalendarDays, title: "Market calendar", text: "Track scheduled economic events and plan around important releases." },
-  { icon: Calculator, title: "Margin calculator", text: "Estimate margin requirements before considering a position." },
-  { icon: Wallet, title: "Brokerage calculator", text: "Review estimated transaction costs before you trade." },
-  { icon: LineChart, title: "Market charts", text: "Study price movement and build a more consistent research process." },
-  { icon: Bell, title: "Price alerts", text: "Keep important price levels in view while you focus on your plan." },
-  { icon: BarChart3, title: "P&L calculator", text: "Explore potential outcomes and understand risk before execution." },
+const features = [
+  { icon: CandlestickChart, title: "Trading workspace", text: "A focused terminal for charts, watchlists, orders and portfolio context." },
+  { icon: Activity, title: "Market intelligence", text: "Market events and instrument data with visible source and timestamp labels." },
+  { icon: ShieldCheck, title: "Risk-first by design", text: "Paper-first execution, auditable order states and clear separation from live brokerage." },
 ];
 
-const segments = ["Equity", "Futures", "Options", "Commodities", "Currency", "Indices", "GIFT Nifty"];
+export default function HomePage() {
+  return <main className="min-h-screen overflow-hidden">
+    <header className="container-shell flex h-20 items-center justify-between border-b border-white/10">
+      <Link href="/" className="flex items-center gap-3"><span className="grid size-10 place-items-center rounded-xl bg-[#e8b95f] font-black text-[#10131b]">P</span><span className="text-sm font-black tracking-[.16em]">PROSTOCKFUND</span></Link>
+      <nav className="hidden items-center gap-8 text-sm text-slate-400 md:flex"><a href="#platform">Platform</a><a href="#markets">Markets</a><a href="#principles">Our approach</a></nav>
+      <Link href="/terminal" className="inline-flex items-center gap-2 rounded-xl bg-[#e8b95f] px-4 py-2.5 text-xs font-bold text-[#151820] hover:bg-[#f3cb7c]">Open terminal <ArrowRight size={15}/></Link>
+    </header>
 
-export default function Home() {
-  return (
-    <main>
-      <header className="site-header">
-        <div className="container flex min-h-[82px] items-center justify-between gap-6">
-          <Link href="/" aria-label="ProStockFund home" className="brand-lockup">
-            <span className="brand-wordmark">PROSTOCK<span>FUND</span></span>
-            <span className="brand-descriptor">TRADING TECHNOLOGY &amp; MARKET ACCESS</span>
-          </Link>
-          <nav className="hidden items-center gap-8 lg:flex" aria-label="Main navigation">
-            <a className="nav-link" href="#markets">Markets</a>
-            <a className="nav-link" href="#tools">Tools</a>
-            <a className="nav-link" href="#approach">Our approach</a>
-            <Link className="nav-link" href="/partners">Partners</Link>
-            <a className="nav-link" href="#contact">Contact</a>
-          </nav>
-          <a href="#markets" className="button-primary">Explore markets <ArrowUpRight size={15}/></a>
-        </div>
-      </header>
+    <section className="container-shell grid min-h-[660px] items-center gap-12 py-20 lg:grid-cols-[1.05fr_.95fr]">
+      <div><p className="eyebrow">Market intelligence · Trading technology</p><h1 className="mt-6 max-w-3xl text-5xl font-semibold leading-[1.08] tracking-[-.045em] sm:text-6xl">See the market.<br/><span className="text-[#e8b95f]">Trade with clarity.</span></h1><p className="mt-7 max-w-xl text-base leading-8 text-slate-400">A modern workspace bringing market context, charting and disciplined trading workflows into one focused experience.</p><div className="mt-9 flex flex-wrap gap-3"><Link href="/terminal" className="inline-flex items-center gap-2 rounded-xl bg-[#e8b95f] px-5 py-3.5 text-sm font-bold text-[#151820]">Explore terminal <ArrowRight size={16}/></Link><a href="#platform" className="rounded-xl border border-white/15 px-5 py-3.5 text-sm font-semibold text-slate-300 hover:bg-white/5">Discover platform</a></div><p className="mt-7 text-[11px] text-slate-600">Independent rebuild · Demo-first experience · No live execution enabled</p></div>
+      <div className="surface relative p-5 shadow-2xl shadow-black/30 sm:p-7"><div className="flex items-center justify-between border-b border-white/10 pb-5"><div><p className="text-xs text-slate-500">MARKET SNAPSHOT</p><p className="mt-1 font-semibold">Your market at a glance</p></div><span className="rounded-full border border-amber-300/20 bg-amber-300/5 px-3 py-1.5 text-[10px] text-amber-200">DEMO PREVIEW</span></div><div className="mt-6 grid grid-cols-2 gap-3">{[["NIFTY 50","—","Awaiting feed"],["SENSEX","—","Awaiting feed"],["GOLD","—","Awaiting feed"],["USD / INR","—","Awaiting feed"]].map(([name,value,sub])=><div key={name} className="rounded-xl border border-white/8 bg-black/20 p-4"><p className="text-xs font-semibold">{name}</p><p className="mt-3 text-2xl font-semibold">{value}</p><p className="mt-1 text-[10px] text-slate-600">{sub}</p></div>)}</div><div className="mt-4 rounded-xl border border-white/8 bg-black/20 p-4"><div className="flex items-center justify-between"><span className="text-xs font-semibold">Market data connection</span><span className="text-[10px] text-slate-500">Not configured</span></div><div className="mt-4 h-1.5 rounded-full bg-white/5"><div className="h-1.5 w-[8%] rounded-full bg-[#e8b95f]"/></div><p className="mt-3 text-[10px] text-slate-600">Live data will appear only after a provider is configured and verified.</p></div><div className="pointer-events-none absolute -right-12 -top-12 -z-10 size-52 rounded-full bg-amber-300/10 blur-3xl"/></div>
+    </section>
 
-      <section className="hero-section">
-        <div className="container hero-grid">
-          <div className="hero-copy">
-            <p className="eyebrow eyebrow-gold">TRADING TECHNOLOGY &amp; MARKET ACCESS</p>
-            <h1>Your market.<br/><span>Your move.</span></h1>
-            <p className="hero-lede">A considered market experience for people who value preparation, perspective and disciplined decisions.</p>
-            <div className="mt-9 flex flex-wrap items-center gap-3">
-              <a href="#markets" className="button-primary">Explore the markets <ArrowUpRight size={16}/></a>
-              <a href="#approach" className="button-quiet">Discover ProStockFund <ChevronRight size={15}/></a>
-            </div>
-            <div className="hero-rule"/>
-            <div className="hero-footnote"><span>01 / MARKET PERSPECTIVE</span><span>02 / TRADING TOOLS</span><span>03 / PARTNER NETWORK</span></div>
-          </div>
-          <div className="hero-panel" aria-label="ProStockFund market overview">
-            <div className="hero-panel-top"><span>PROSTOCKFUND / MARKET DESK</span><span className="panel-index">01—03</span></div>
-            <div className="hero-panel-title">The market,<br/>in context.</div>
-            <div className="panel-line"/>
-            <div className="panel-stat-grid">
-              <div><span className="panel-label">MARKET COVERAGE</span><strong>Multi<span>—</span></strong><small>Explore market segments</small></div>
-              <div><span className="panel-label">YOUR PROCESS</span><strong>Clear</strong><small>Research. Plan. Review.</small></div>
-            </div>
-            <div className="panel-bottom"><ChartNoAxesCombined size={20}/><span>Clarity is a competitive advantage.</span><ArrowDownRight size={17}/></div>
-          </div>
-        </div>
-        <div className="hero-bottom-line"><div className="container"><span>INDIA</span><span>MARKETS · TOOLS · DISCIPLINE</span><span>YOUR MARKET. YOUR MOVE.</span></div></div>
-      </section>
+    <section id="platform" className="container-shell border-t border-white/10 py-24"><div className="max-w-2xl"><p className="eyebrow">One connected platform</p><h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">Built around the decisions traders make.</h2><p className="mt-4 leading-7 text-slate-400">Start with a reliable foundation. Add data, workflows and execution capabilities only when their integrity can be demonstrated.</p></div><div className="mt-10 grid gap-4 md:grid-cols-3">{features.map(({icon:Icon,title,text})=><article key={title} className="surface p-6"><Icon className="text-[#e8b95f]" size={22}/><h3 className="mt-6 text-lg font-semibold">{title}</h3><p className="mt-3 text-sm leading-7 text-slate-400">{text}</p></article>)}</div></section>
 
-      <section id="markets" className="section section-ivory">
-        <div className="container">
-          <div className="section-heading-row">
-            <div><p className="eyebrow">01 / MARKET ACCESS</p><h2 className="section-title">Know the market.<br/><span>Make your move.</span></h2></div>
-            <p className="section-intro">Explore market information across key asset classes. Data availability and freshness depend on the underlying provider and market session.</p>
-          </div>
-          <div className="market-frame"><div className="frame-heading"><span>LIVE MARKET BOARD</span><span>THIRD-PARTY INDICATIVE DATA</span></div><LiveMarketBoard/></div>
-          <MarketIntelligence/>
-          <div className="segment-list">{segments.map((segment, index) => <div className="segment-item" key={segment}><span className="segment-number">0{index + 1}</span><span>{segment}</span><ArrowUpRight size={16}/></div>)}</div>
-        </div>
-      </section>
+    <section id="markets" className="border-y border-white/10 bg-[#0b101a] py-20"><div className="container-shell grid gap-8 md:grid-cols-[.8fr_1.2fr] md:items-center"><div><p className="eyebrow">Multi-asset ready</p><h2 className="mt-4 text-3xl font-semibold">A clear view across markets.</h2><p className="mt-4 text-sm leading-7 text-slate-400">Instrument coverage will be driven by verified provider mappings and permitted data usage—not placeholder claims.</p></div><div className="grid grid-cols-2 gap-3 sm:grid-cols-4">{["Equities","Indices","Commodities","Currencies"].map((x,i)=><div key={x} className="surface p-4"><BarChart3 size={18} className="text-[#e8b95f]"/><p className="mt-5 text-sm font-semibold">{x}</p><p className="mt-1 text-[10px] text-slate-500">Coverage pending</p></div>)}</div></div></section>
 
-      <section id="tools" className="section section-paper">
-        <div className="container">
-          <div className="section-heading-row">
-            <div><p className="eyebrow">02 / TRADING TOOLS</p><h2 className="section-title">A better process<br/><span>starts with preparation.</span></h2></div>
-            <p className="section-intro">Practical utilities to support research, planning and trade review. Designed to keep the important details close at hand.</p>
-          </div>
-          <div className="tools-grid">{tools.map(({icon: Icon, title, text}, index) => <article className="tool-item" key={title}><div className="tool-top"><span>0{index + 1}</span><Icon size={20}/></div><h3>{title}</h3><p>{text}</p><span className="tool-foot">PROSTOCKFUND TOOLKIT <ArrowUpRight size={13}/></span></article>)}</div>
-        </div>
-      </section>
-
-      <section id="approach" className="section section-navy">
-        <div className="container approach-grid">
-          <div><p className="eyebrow eyebrow-gold">03 / THE PROSTOCKFUND APPROACH</p><h2 className="section-title title-light">Discipline is not<br/><span>an afterthought.</span></h2></div>
-          <div className="approach-copy"><p>Markets reward preparation, not noise. ProStockFund brings market information, practical tools and partner opportunities into one considered experience.</p><div className="principle-list"><div><ShieldCheck/><span><b>Risk awareness</b><small>Understand exposure before considering reward.</small></span></div><div><Clock3/><span><b>Preparation</b><small>Make research and planning part of the routine.</small></span></div><div><Globe2/><span><b>Market perspective</b><small>Explore multiple segments from one destination.</small></span></div></div></div>
-        </div>
-      </section>
-
-      <section className="section section-ivory" id="partners">
-        <div className="container partner-block">
-          <div><p className="eyebrow">04 / PARTNER NETWORK</p><h2 className="section-title">Good partnerships<br/><span>start with clarity.</span></h2><p className="section-intro">Explore partner opportunities with clear expectations, transparent communication and a structured review process.</p></div>
-          <div className="partner-action"><p>For professionals and businesses interested in building a relationship with ProStockFund.</p><Link href="/partners" className="button-primary">Explore partnerships <ArrowUpRight size={16}/></Link></div>
-        </div>
-      </section>
-
-      <section id="contact" className="section section-paper">
-        <div className="container contact-grid">
-          <div><p className="eyebrow">05 / CONTACT</p><h2 className="section-title">Start a<br/><span>conversation.</span></h2><p className="section-intro">Tell us what you are looking for. Our team can direct your enquiry to the right place.</p><div className="contact-note"><Smartphone size={17}/> A considered experience across desktop and mobile.</div></div>
-          <div className="contact-form"><LeadForm/></div>
-        </div>
-      </section>
-
-      <footer className="site-footer">
-        <div className="container">
-          <div className="footer-main"><div><Link href="/" className="brand-lockup footer-brand"><span className="brand-wordmark">PROSTOCK<span>FUND</span></span><span className="brand-descriptor">YOUR MARKET. YOUR MOVE.</span></Link><p className="footer-copy">Trading technology &amp; market access.</p></div><div className="footer-links"><a href="#markets">Markets</a><a href="#tools">Tools</a><a href="#approach">Our approach</a><Link href="/partners">Partners</Link><a href="#contact">Contact</a></div></div>
-          <div className="footer-legal"><span>© {new Date().getFullYear()} PROSTOCKFUND. ALL RIGHTS RESERVED.</span><span>Market data is informational and may be delayed or indicative. Trading involves risk. Verify prices, product availability and applicable terms before acting.</span></div>
-        </div>
-      </footer>
-    </main>
-  );
+    <section id="principles" className="container-shell py-24"><div className="surface flex flex-col justify-between gap-8 p-8 sm:p-12 md:flex-row md:items-center"><div className="max-w-xl"><p className="eyebrow">Built with discipline</p><h2 className="mt-4 text-3xl font-semibold">Trust is a system, not a slogan.</h2><p className="mt-4 text-sm leading-7 text-slate-400">Source-labelled data, server-side validation, immutable financial records and secure permissions are foundational requirements.</p></div><div className="flex items-center gap-3 text-sm text-slate-300"><Zap className="text-[#e8b95f]" size={20}/> Paper trading first</div></div></section>
+    <footer className="container-shell flex flex-col justify-between gap-3 border-t border-white/10 py-8 text-xs text-slate-600 sm:flex-row"><span>© {new Date().getFullYear()} ProStockFund. Independent platform rebuild.</span><span>Market data and execution are not yet enabled.</span></footer>
+  </main>;
 }
