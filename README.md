@@ -7,6 +7,7 @@ Official ProStockFund website rebuild.
 - React 19 + TypeScript
 - Tailwind CSS v4
 - Supabase PostgreSQL (server-side lead capture)
+- BiQuote REST + SignalR feed for indicative Forex and metals quotes
 - Zod request validation
 - Lucide icons
 
@@ -25,6 +26,10 @@ npm run dev
 - `SUPABASE_SERVICE_ROLE_KEY`: server-only secret key, required for contact and partner form inserts. Set this in the deployment provider's encrypted environment-variable settings. Never prefix it with `NEXT_PUBLIC_`, commit it, or send it to a browser.
 
 The contact and partner endpoints validate input on the server, check request origin when supplied, and use a hidden honeypot field. Database tables are RLS-enabled and have no public insert policies; writes are performed only by server routes using the server-only key.
+
+## Market data integration
+
+The homepage includes a live Forex and Gold quote board using BiQuote's public REST snapshot and SignalR streaming endpoints. The current symbols are XAUUSD, EURUSD, GBPUSD, USDJPY, AUDUSD and USDCAD. The UI marks stale quotes and identifies the data as indicative MT5 broker-feed pricing, not exchange-official or guaranteed executable prices. The provider's published terms permit commercial display within a product but prohibit reselling or redistributing its raw feed as a separate data service. Review the provider's current terms and service health before launch; upstream feed availability is not guaranteed by this project.
 
 ## Data integrity and launch requirements
 
