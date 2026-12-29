@@ -45,3 +45,8 @@ The homepage discovers instruments dynamically from BiQuote's catalogue (using t
 - White and pale-blue surfaces
 - High-contrast, accessible typography
 - Responsive layouts with restrained motion
+
+
+## Continuous integration
+
+GitHub Actions runs a TypeScript check and Next.js production build for pushes and pull requests targeting `main`. See `.github/workflows/ci.yml`. The CI workflow validates the source build; it does not deploy to Vercel.
