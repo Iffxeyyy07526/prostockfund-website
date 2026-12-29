@@ -32,7 +32,7 @@ export default function PartnerForm() {
     <label className="block text-xs font-bold text-slate-600">Tell us about your interest<textarea className="input-field mt-2 min-h-28 resize-y" name="message" maxLength={2000} placeholder="Relevant experience, location and partnership goals"/></label>
     <label aria-hidden="true" className="absolute -left-[10000px] top-auto h-px w-px overflow-hidden">Leave this field empty<input tabIndex={-1} autoComplete="off" name="website"/></label>
     <button className="button-primary w-full disabled:cursor-not-allowed disabled:opacity-60" disabled={status === "loading"}>{status === "loading" ? <>Submitting <LoaderCircle size={15} className="animate-spin"/></> : <>Submit application <ArrowRight size={15}/></>}</button>
-    {message && <p role="status" className={`flex items-center gap-2 text-xs ${status === "success" ? "text-emerald-700" : "text-rose-600"}`}>{status === "success" && <CheckCircle2 size={15}/ >}{message}</p>}
+    {message && <p role="status" className={`flex items-center gap-2 text-xs ${status === "success" ? "text-emerald-700" : "text-rose-600"}`}>{status === "success" && <CheckCircle2 size={15} />}{message}</p>}
     <p className="text-[10px] leading-5 text-slate-400">Submitting this form does not create an agency, brokerage or authorised-partner relationship. All applications are subject to review and written agreement.</p>
   </form>;
 }
