@@ -6,19 +6,33 @@ Official ProStockFund website rebuild.
 - Next.js 15 App Router
 - React 19 + TypeScript
 - Tailwind CSS v4
-- Supabase (optional backend integration)
+- Supabase PostgreSQL (server-side lead capture)
+- Zod request validation
 - Lucide icons
 
 ## Local development
 ```bash
 npm install
+cp .env.example .env.local
 npm run dev
 ```
 
-Create a `.env.local` from `.env.example` when configuring Supabase.
+## Required environment variables
 
-## Important data policy
-Market values shown in the initial UI are illustrative placeholders, not live quotes or investment advice. Connect a licensed/contracted market-data provider before publishing real-time prices or execution claims. Verify all regulatory, performance, uptime and execution claims before publishing.
+- `NEXT_PUBLIC_SUPABASE_URL`: Supabase project URL.
+- `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`: browser-safe publishable key.
+- `SUPABASE_URL`: server-side Supabase URL.
+- `SUPABASE_SERVICE_ROLE_KEY`: server-only secret key, required for contact and partner form inserts. Set this in the deployment provider's encrypted environment-variable settings. Never prefix it with `NEXT_PUBLIC_`, commit it, or send it to a browser.
+
+The contact and partner endpoints validate input on the server, check request origin when supplied, and use a hidden honeypot field. Database tables are RLS-enabled and have no public insert policies; writes are performed only by server routes using the server-only key.
+
+## Data integrity and launch requirements
+
+- Market prices and chart graphics shown in the initial UI are illustrative placeholders, not live quotes.
+- No market-data provider is configured. Do not publish live-price, execution-speed, uptime, instrument-count or performance claims until independently verified and contractually supported.
+- Partner applications are enquiries only. They do not confer regulatory status, brokerage authority, guaranteed commissions or an approved relationship.
+- Configure the production domain and environment variables in Vercel before launch.
+- Apply the SQL migrations in `supabase/migrations` to a new environment; the currently provisioned project already has these schema changes applied.
 
 ## Brand direction
 - Navy: #101A2B
