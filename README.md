@@ -7,7 +7,7 @@ Official ProStockFund website rebuild.
 - React 19 + TypeScript
 - Tailwind CSS v4
 - Supabase PostgreSQL (server-side lead capture)
-- BiQuote REST + SignalR feed for indicative Forex and metals quotes
+- BiQuote REST + SignalR feed for the provider's available Forex, Crypto, Commodity, Index and Stock CFD catalogue
 - Zod request validation
 - Lucide icons
 
@@ -29,12 +29,12 @@ The contact and partner endpoints validate input on the server, check request or
 
 ## Market data integration
 
-The homepage includes a live Forex and Gold quote board using BiQuote's public REST snapshot and SignalR streaming endpoints. The current symbols are XAUUSD, EURUSD, GBPUSD, USDJPY, AUDUSD and USDCAD. The UI marks stale quotes and identifies the data as indicative MT5 broker-feed pricing, not exchange-official or guaranteed executable prices. The provider's published terms permit commercial display within a product but prohibit reselling or redistributing its raw feed as a separate data service. Review the provider's current terms and service health before launch; upstream feed availability is not guaranteed by this project.
+The homepage discovers instruments dynamically from BiQuote's catalogue (using the recent-quote window) and presents searchable, filterable Forex, Crypto, Commodity, Index and Stock CFD markets. It batches initial REST snapshots and subscribes to SignalR ticks, with reconnection handling and stale/closed-market labelling. Coverage is controlled by the upstream provider: its catalogue lists roughly 1,700 instruments, while only around 280 quote at a given time. Do not interpret catalogue presence as a currently streaming quote. Quotes are indicative and may be delayed, interrupted, incomplete or wrong; they are not exchange-official or guaranteed executable prices. BiQuote's published terms permit display inside a commercial product, including paid products, but prohibit reselling or redistributing the raw feed as a separate data service. Review current terms and service health before launch.
 
 ## Data integrity and launch requirements
 
 - Market prices and chart graphics shown in the initial UI are illustrative placeholders, not live quotes.
-- No market-data provider is configured. Do not publish live-price, execution-speed, uptime, instrument-count or performance claims until independently verified and contractually supported.
+- BiQuote market data is integrated in the homepage, but the production build, browser connection, complete instrument catalogue response and live quote coverage have not yet been verified in a deployed environment. Do not publish uptime, execution-speed or guaranteed-price claims.
 - Partner applications are enquiries only. They do not confer regulatory status, brokerage authority, guaranteed commissions or an approved relationship.
 - Configure the production domain and environment variables in Vercel before launch.
 - Apply the SQL migrations in `supabase/migrations` to a new environment; the currently provisioned project already has these schema changes applied.
