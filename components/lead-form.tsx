@@ -9,14 +9,15 @@ export default function LeadForm() {
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setStatus("loading"); setMessage("");
-    const form = new FormData(event.currentTarget);
+    const formElement = event.currentTarget;
+    const form = new FormData(formElement);
     const payload = Object.fromEntries(form.entries());
     try {
       const response = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || "Unable to submit your enquiry.");
       setStatus("success"); setMessage("Thanks — your enquiry has been received.");
-      event.currentTarget.reset();
+      formElement.reset();
     } catch (error) {
       setStatus("error"); setMessage(error instanceof Error ? error.message : "Something went wrong. Please try again.");
     }
@@ -28,7 +29,7 @@ export default function LeadForm() {
     <label className="block text-xs font-bold text-slate-600">I’m interested in *<select className="input-field mt-2" name="interest" required defaultValue=""><option value="" disabled>Select an enquiry type</option><option>Markets and products</option><option>Trading tools</option><option>Partner programme</option><option>General enquiry</option></select></label>
     <label className="block text-xs font-bold text-slate-600">Message *<textarea className="input-field mt-2 min-h-28 resize-y" name="message" minLength={10} maxLength={2000} required placeholder="How can our team help?"/></label>
     <button className="button-primary w-full disabled:cursor-not-allowed disabled:opacity-60" disabled={status==="loading"}>{status==="loading"?<>Sending <LoaderCircle size={15} className="animate-spin"/></>:<>Submit enquiry <ArrowRight size={15}/></>}</button>
-    {message && <p role="status" className={`flex items-center gap-2 text-xs ${status==="success"?"text-emerald-700":"text-rose-600"}`}>{status==="success"&&<CheckCircle2 size={15}/ >}{message}</p>}
+    {message && <p role="status" className={`flex items-center gap-2 text-xs ${status==="success"?"text-emerald-700":"text-rose-600"}`}>{status==="success"&&<CheckCircle2 size={15}/>}{message}</p>}
     <p className="text-[10px] leading-5 text-slate-400">By submitting, you agree that ProStockFund may contact you about this enquiry. Do not include passwords, account credentials or sensitive financial information.</p>
   </form>;
 }
