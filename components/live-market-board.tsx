@@ -119,7 +119,7 @@ export default function LiveMarketBoard() {
         try {
           for (let i = 0; i < subscribed.length; i += 100) await connection.invoke("Subscribe", subscribed.slice(i, i + 100));
           setConnectionState("live");
-          await loadSnapshot(subscribed.slice(0, 100));
+          await loadSnapshot(subscribed);
         } catch { setConnectionState("offline"); }
       });
       connection.onclose(() => active && setConnectionState("offline"));
