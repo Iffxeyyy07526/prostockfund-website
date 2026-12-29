@@ -83,17 +83,19 @@ export default function LiveMarketBoard() {
 
     const loadSnapshot = async (symbols: string[]) => {
       try {
-        const query = new URLSearchParams();
-        symbols.forEach((symbol) => query.append("symbols", symbol));
-        const response = await fetch(`${API}/latest?${query.toString()}`, { cache: "no-store" });
-        if (!response.ok) throw new Error(`Snapshot request failed (${response.status})`);
-        const payload = await response.json();
-        if (!active) return;
         const next: Record<string, Tick> = {};
-        for (const symbol of symbols) {
-          const candidate = payload?.[symbol];
-          if (candidate && typeof candidate.mid === "number" && candidate.timestamp) next[symbol] = candidate as Tick;
+        for (let i = 0; i < symbols.length; i += 100) {
+          const query = new URLSearchParams();
+          symbols.slice(i, i + 100).forEach((symbol) => query.append("symbols", symbol));
+          const response = await fetch(`${API}/latest?${query.toString()}`, { cache: "no-store" });
+          if (!response.ok) throw new Error(`Snapshot request failed (${response.status})`);
+          const payload = await response.json();
+          for (const symbol of symbols.slice(i, i + 100)) {
+            const candidate = payload?.[symbol];
+            if (candidate && typeof candidate.mid === "number" && candidate.timestamp) next[symbol] = candidate as Tick;
+          }
         }
+        if (!active) return;
         setTicks((current) => ({ ...next, ...current }));
         setLastError("");
       } catch (error) {
@@ -105,7 +107,7 @@ export default function LiveMarketBoard() {
       const catalog = await loadCatalog();
       if (!active) return;
       subscribed = catalog.map((item) => item.name);
-      await loadSnapshot(subscribed.slice(0, 100));
+      await loadSnapshot(subscribed);
       connection = new HubConnectionBuilder().withUrl("https://biquote.io/hubs/tick").withAutomaticReconnect().build();
       connection.on("ReceiveTick", (tick: Tick) => {
         if (!active || !tick?.symbol || !subscribed.includes(tick.symbol) || typeof tick.mid !== "number") return;
